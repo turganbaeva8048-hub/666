@@ -1,0 +1,167 @@
+/* Общие настройки страницы */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #eeeeee;
+    color: #222222;
+}
+
+/* Основная сетка страницы */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+    gap: 15px;
+}
+
+.header {
+    grid-area: header;
+    background-color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+}
+
+a {
+    color: #333333;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #e56b45;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background-color: white;
+    padding: 15px;
+}
+
+.sidebar a {
+    display: block;
+    margin: 15px 0;
+}
+
+.main {
+    grid-area: main;
+    min-width: 0;
+}
+
+.main h2 {
+    margin-top: 0;
+}
+
+/* Сетка карточек новостей */
+.news {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.item {
+    background-color: white;
+    padding: 12px;
+}
+
+.item h3 {
+    font-size: 17px;
+}
+
+.item p {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.main-news {
+    grid-column: span 2;
+}
+
+.picture {
+    height: 110px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+}
+
+.picture1 { background-color: #8a9bb0; }
+.picture2 { background-color: #697a9b; }
+.picture3 { background-color: #c58b6b; }
+.picture4 { background-color: #6c9b91; }
+.picture5 { background-color: #9b91b0; }
+.picture6 { background-color: #78966d; }
+
+.main-news .picture {
+    height: 150px;
+}
+
+.footer {
+    grid-area: footer;
+    background-color: white;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+/* Версия для планшетов и телефонов */
+@media (max-width: 700px) {
+    .container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "main"
+            "sidebar"
+            "footer";
+    }
+
+    .header {
+        display: block;
+    }
+
+    nav {
+        margin-top: 15px;
+        flex-wrap: wrap;
+    }
+
+    .main-news {
+        grid-column: span 1;
+    }
+
+    .footer {
+        display: block;
+    }
+}
+
+@media (max-width: 450px) {
+    body {
+        padding: 10px;
+    }
+
+    .news {
+        grid-template-columns: 1fr;
+    }
+}
